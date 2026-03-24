@@ -1,26 +1,24 @@
 # Vercel Deployment Guide
 
-## Frontend
+## Current Frontend Deployment
 
-1. Import the repository into Vercel.
-2. Set the root directory to `apps/web`.
-3. Configure the build command:
+This repo is deployed to Vercel from the repository root using `vercel.json`.
 
-```bash
-npm run build
-```
+Configured values:
 
-4. Configure the output directory:
+- Install command: `npm install`
+- Build command: `npm run build:web`
+- Output directory: `apps/web/dist`
 
-```text
-dist
-```
+## Required Vercel Environment Variables
 
-5. Add environment variables:
-- `VITE_API_BASE_URL`
-- `VITE_PRODUCT_NAME`
+Set these in the Vercel project:
 
-## Notes
+- `VITE_API_BASE_URL=https://YOUR-BACKEND-URL`
+- `VITE_PRODUCT_NAME=CELRON PDF Studio Pro`
+
+## Important Notes
 
 - The FastAPI backend must be hosted separately and exposed over HTTPS.
-- Point `VITE_API_BASE_URL` to the deployed backend origin.
+- The current live frontend will only support uploads, PDF actions, AI, and Google Drive sync after `VITE_API_BASE_URL` points to the deployed backend.
+- After changing Vercel environment variables, redeploy the frontend.

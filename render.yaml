@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: celron-pdf-studio-pro-api
+    runtime: python
+    rootDir: .
+    buildCommand: pip install -r apps/api/requirements.txt
+    startCommand: uvicorn apps.api.main:app --host 0.0.0.0 --port $PORT --app-dir .
+    plan: free
+    envVars:
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: STORAGE_DIR
+        value: apps/api/storage
+      - key: VECTOR_DB_PROVIDER
+        value: chroma

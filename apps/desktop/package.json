@@ -1,0 +1,13 @@
+{
+  "name": "@celron/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "node -e \"console.log('Add electron-builder or electron-forge for production packaging.')\""
+  },
+  "dependencies": {
+    "electron": "^33.2.1"
+  }
+}

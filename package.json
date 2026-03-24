@@ -1,0 +1,17 @@
+{
+  "name": "celron-pdf-studio-pro",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @celron/web",
+    "dev:api": "uvicorn apps.api.main:app --reload --app-dir .",
+    "dev:desktop": "npm run dev --workspace @celron/desktop",
+    "build:web": "npm run build --workspace @celron/web",
+    "build:desktop": "npm run build --workspace @celron/desktop",
+    "lint:web": "npm run lint --workspace @celron/web"
+  }
+}
